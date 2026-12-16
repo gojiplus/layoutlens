@@ -4,6 +4,9 @@ All notable changes to LayoutLens are documented in this file.
 
 ## [Unreleased]
 
+- `setup_logging()` raises `TypeError` for an option it does not support. It
+  accepted and discarded any extra keyword, so a misspelled option name
+  silently configured nothing.
 - Wait for URL expectations before reading document evidence, avoiding an
   execution-context race during WebKit navigation.
 
