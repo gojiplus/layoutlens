@@ -44,7 +44,6 @@ def setup_logging(
     format_type: str = "default",
     max_bytes: int = 10 * 1024 * 1024,  # 10MB
     backup_count: int = 5,
-    **_kwargs,
 ) -> None:
     """Configure logging for LayoutLens.
 
@@ -64,8 +63,6 @@ def setup_logging(
         Maximum log file size before rotation
     backup_count : int, default 5
         Number of backup log files to keep
-    **kwargs
-        Additional configuration options
     """
     # Get root logger for LayoutLens
     root_logger = logging.getLogger("layoutlens")
