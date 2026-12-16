@@ -9,8 +9,8 @@ from layoutlens.logger import setup_logging
 
 def test_a_misspelled_option_is_an_error():
     # It used to accept and discard any keyword, so this configured nothing.
-    with pytest.raises(TypeError, match="levle"):
-        setup_logging(levle="DEBUG")
+    with pytest.raises(TypeError, match="levle"):  # codespell:ignore
+        setup_logging(levle="DEBUG")  # codespell:ignore
 
 
 def test_documented_options_still_apply(tmp_path):
