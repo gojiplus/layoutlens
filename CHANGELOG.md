@@ -12,7 +12,10 @@ All notable changes to LayoutLens are documented in this file.
   variables uses the defaults instead and logs the bad value, since raising
   there would break every pytest run with layoutlens installed.
 - `setup_logging(console=False)` with no `file_path` still printed warnings
-  and errors to stderr through Python's last-resort handler. It is silent now.
+  and errors to stderr through Python's last-resort handler. It no longer
+  does. Records still propagate to handlers the application puts on the root
+  logger, and the separate `layoutlens.performance` logger keeps its own
+  console output.
 - Wait for URL expectations before reading document evidence, avoiding an
   execution-context race during WebKit navigation.
 
