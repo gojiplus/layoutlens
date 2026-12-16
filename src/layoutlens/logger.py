@@ -13,6 +13,11 @@ from pathlib import Path
 DEFAULT_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 DEBUG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(filename)s:%(lineno)d - %(funcName)s() - %(message)s"
 CONSOLE_FORMAT = "%(levelname)s: %(message)s"
+FORMAT_TYPES = {
+    "default": DEFAULT_FORMAT,
+    "debug": DEBUG_FORMAT,
+    "console": CONSOLE_FORMAT,
+}
 
 # Log level mapping
 LOG_LEVELS = {
@@ -64,6 +69,18 @@ def setup_logging(
     backup_count : int, default 5
         Number of backup log files to keep
     """
+    # Check every value before touching the logger, so a typo fails loudly
+    # instead of falling back to a default, and leaves logging as it was.
+    for name, value in (("level", level), ("file_level", file_level)):
+        if value.upper() not in LOG_LEVELS:
+            raise ValueError(
+                f"{name} must be one of {sorted(LOG_LEVELS)}, not {value!r}"
+            )
+    if format_type not in FORMAT_TYPES:
+        raise ValueError(
+            f"format_type must be one of {sorted(FORMAT_TYPES)}, not {format_type!r}"
+        )
+
     # Get root logger for LayoutLens
     root_logger = logging.getLogger("layoutlens")
     root_logger.setLevel(logging.DEBUG)  # Set to lowest level, handlers will filter
@@ -73,18 +90,12 @@ def setup_logging(
         root_logger.removeHandler(handler)
 
     # Choose formatter
-    match format_type:
-        case "debug":
-            formatter = logging.Formatter(DEBUG_FORMAT)
-        case "console":
-            formatter = logging.Formatter(CONSOLE_FORMAT)
-        case _:
-            formatter = logging.Formatter(DEFAULT_FORMAT)
+    formatter = logging.Formatter(FORMAT_TYPES[format_type])
 
     # Console handler
     if console:
         console_handler = logging.StreamHandler()
-        console_handler.setLevel(LOG_LEVELS.get(level.upper(), logging.INFO))
+        console_handler.setLevel(LOG_LEVELS[level.upper()])
         console_handler.setFormatter(formatter)
         root_logger.addHandler(console_handler)
 
@@ -97,9 +108,14 @@ def setup_logging(
         file_handler = logging.handlers.RotatingFileHandler(
             file_path, maxBytes=max_bytes, backupCount=backup_count, encoding="utf-8"
         )
-        file_handler.setLevel(LOG_LEVELS.get(file_level.upper(), logging.DEBUG))
+        file_handler.setLevel(LOG_LEVELS[file_level.upper()])
         file_handler.setFormatter(formatter)
         root_logger.addHandler(file_handler)
+
+    # With no destination, Python's last-resort handler would still print
+    # warnings and errors to stderr, even with console=False.
+    if not root_logger.handlers:
+        root_logger.addHandler(logging.NullHandler())
 
 
 def configure_from_env() -> None:
@@ -249,7 +265,15 @@ def _initialize_default_logging():
 
     # Only configure if no handlers exist
     if not logger.handlers and not (logger.parent and logger.parent.handlers):
-        configure_from_env()
+        try:
+            configure_from_env()
+        except ValueError as error:
+            # This runs on import, and layoutlens is also a pytest plugin, so
+            # raising would break every test run in the environment. Use the
+            # defaults and say what was wrong through them: a Python warning
+            # would raise under -W error.
+            setup_logging()
+            logger.warning("Ignoring layoutlens logging environment: %s", error)
 
 
 # Auto-initialize on import
