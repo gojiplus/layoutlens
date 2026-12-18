@@ -82,7 +82,7 @@ browser-use = [
 
 [project.urls]
 "Homepage" = "https://github.com/gojiplus/layoutlens"
-"Bug Reports" = "https://github.com/gojiplus/layoutlens/issues"
+Issues = "https://github.com/gojiplus/layoutlens/issues"
 "Documentation" = "https://gojiplus.github.io/layoutlens/"
 "Source" = "https://github.com/gojiplus/layoutlens"
 "Changelog" = "https://github.com/gojiplus/layoutlens/blob/main/CHANGELOG.md"
