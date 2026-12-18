@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "layoutlens"
-description = "Deterministic accessibility and layout testing with optional vision-LLM analysis"
+description = "Find UI layout regressions: compare page versions element by element and report measured changes and CSS causes"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
