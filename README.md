@@ -1,4 +1,6 @@
+<!-- py-canon:title:start -->
 # LayoutLens: Measured UI Regressions
+<!-- py-canon:title:end -->
 
 [![PyPI version](https://img.shields.io/pypi/v/layoutlens.svg)](https://pypi.org/project/layoutlens/)
 [![Downloads](https://static.pepy.tech/badge/layoutlens)](https://pepy.tech/project/layoutlens)
