@@ -1,5 +1,5 @@
 <!-- py-canon:title:start -->
-# LayoutLens: Measured UI Regressions
+# layoutlens: measured UI regressions
 <!-- py-canon:title:end -->
 
 [![PyPI version](https://img.shields.io/pypi/v/layoutlens.svg)](https://pypi.org/project/layoutlens/)
