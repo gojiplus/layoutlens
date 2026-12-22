@@ -30,10 +30,10 @@ classifiers = [
 requires-python = ">=3.13"
 dependencies = [
     "batchlane>=0.2.0",
-    "openai>=2.54.0,<4",
-    "playwright>=1.49.0",
+    "openai>=3.69.1,<4",
+    "playwright>=1.66.0",
     "beautifulsoup4>=4.12.0",
-    "pyyaml>=6.0.2",
+    "pyyaml>=6.0.4",
     "Pillow>=10.4.0",
     "litellm>=1.80.10",
     "rich>=14.2.0",
@@ -47,31 +47,31 @@ mcp = ["fastmcp>=3,<4"]
 
 [dependency-groups]
 dev = [
-    "pytest>=7.0.0",
+    "pytest>=9.2.0",
     "pytest-cov>=4.0.0",
     "respx>=0.21",
-    "pytest-mock>=3.10.0",
-    "pytest-xdist>=3.0.0",
-    "ruff>=0.7.0",
-    "pre-commit>=3.0.0",
+    "pytest-mock>=3.17.0",
+    "pytest-xdist>=3.9.0",
+    "ruff>=0.17.7",
+    "pre-commit>=4.7.0",
     "rich>=14.2.0",
-    "pyright>=1.1.390",
-    "pytest-asyncio>=0.21.0",
-    "pydoclint>=0.5",
+    "pyright>=1.1.414",
+    "pytest-asyncio>=1.5.0",
+    "pydoclint>=0.12.0",
 ]
 test = [
     "respx>=0.21",
-    "pytest>=7.0.0",
+    "pytest>=9.2.0",
     "pytest-cov>=4.0.0",
-    "pytest-mock>=3.10.0",
-    "pytest-xdist>=3.0.0",
-    "pytest-asyncio>=0.21.0",
+    "pytest-mock>=3.17.0",
+    "pytest-xdist>=3.9.0",
+    "pytest-asyncio>=1.5.0",
     "coverage[toml]>=7.0.0",
 ]
 docs = [
-    "sphinx>=7.0",
+    "sphinx>=9.2.0",
     "furo>=2024.1.29",
-    "myst-parser>=2.0",
+    "myst-parser>=5.2.0",
     "sphinx-autodoc-typehints>=1.25",
     "sphinx-copybutton",
     "py-canon @ git+https://github.com/gojiplus/py-canon@v1",
@@ -104,7 +104,7 @@ layoutlens = "layoutlens.pytest_plugin"
 override-dependencies = [
     "aiohttp>=3.14.4",
     "anyio>=4.14.2,<5",
-    "openai>=2.54.0,<4",
+    "openai>=3.69.1,<4",
     "click>=8.3.3",
     "mcp>=1.28.1,<2",
     "pillow>=12.3.0",
