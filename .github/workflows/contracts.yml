@@ -24,13 +24,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: gojiplus/layoutlens-action
-          ref: 4057db369e8f8f2e7a3de23d5c4e2cbb6a81dd92
+          ref: 5672eff6cfeecf347d57a488384df442ab888733
           path: consumers/action
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: gojiplus/uijudge-bench
-          ref: da54859d6b93434fd552cc1c5a111285229e3ebb
+          ref: 716883fb568f7b9588221860eb360f7aa9e6ed9f
           path: consumers/bench
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
