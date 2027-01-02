@@ -104,7 +104,7 @@ def _coerce_int(value: Any) -> int:
     """
     try:
         return int(value)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return 0
 
 
@@ -451,7 +451,7 @@ Focus on:
             reasoning = parsed.get("reasoning") or parsed.get("rationale") or ""
             try:
                 confidence = float(parsed.get("confidence", 0.5))
-            except (TypeError, ValueError):
+            except TypeError, ValueError:
                 confidence = 0.5
             return (
                 str(parsed["answer"]),
@@ -475,7 +475,7 @@ Focus on:
                     if confidence > 1.0:
                         confidence = confidence / 100.0
                     break
-                except (ValueError, IndexError):
+                except ValueError, IndexError:
                     continue
 
         # Extract answer and reasoning (simplified)

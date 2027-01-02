@@ -23,7 +23,7 @@ class CacheEntry:
     """Represents a cached analysis result."""
 
     key: str
-    result: "AnalysisResult"
+    result: AnalysisResult
     timestamp: float
     ttl_seconds: int = 3600  # 1 hour default
     metadata: dict[str, Any] = field(default_factory=dict)
@@ -148,7 +148,7 @@ class FileCache(CacheBackend):
 
             return entry
 
-        except (pickle.PickleError, EOFError, OSError):
+        except pickle.PickleError, EOFError, OSError:
             # Corrupted file, remove it
             file_path.unlink(missing_ok=True)
             return None
@@ -202,7 +202,7 @@ class FileCache(CacheBackend):
                     entry = pickle.load(f)  # noqa: S301 - internal cache file, not user input
                 if entry.is_expired:
                     file_path.unlink()
-            except (pickle.PickleError, EOFError, OSError):
+            except pickle.PickleError, EOFError, OSError:
                 file_path.unlink(missing_ok=True)
 
     def _remove_oldest(self) -> None:
@@ -275,7 +275,7 @@ class AnalysisCache:
         content_str = json.dumps(content, sort_keys=True)
         return hashlib.sha256(content_str.encode()).hexdigest()[:16]
 
-    def get(self, key: str) -> "AnalysisResult | None":
+    def get(self, key: str) -> AnalysisResult | None:
         """Get a cached result.
 
         Returns a deep copy so callers can freely mutate the result (e.g. the
@@ -296,7 +296,7 @@ class AnalysisCache:
     def set(
         self,
         key: str,
-        result: "AnalysisResult",
+        result: AnalysisResult,
         ttl: int | None = None,
     ) -> None:
         """Cache a result.

@@ -6,8 +6,8 @@ import asyncio
 import json
 import os
 import sys
-from collections.abc import Awaitable
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import yaml
 from playwright.async_api import Error as PlaywrightError
@@ -15,9 +15,13 @@ from playwright.async_api import Error as PlaywrightError
 from .api.core import AnalysisResult, BatchResult, LayoutLens
 from .exceptions import LayoutLensError
 from .regression.capture import capture_state
-from .regression.models import DiffReport
 from .sarif import diff_to_sarif, scenario_to_sarif, to_sarif
 from .scenarios import Scenario
+
+if TYPE_CHECKING:
+    from collections.abc import Awaitable
+
+    from .regression.models import DiffReport
 
 _BROWSER_KEYS = (
     "browser",

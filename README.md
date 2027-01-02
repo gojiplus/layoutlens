@@ -69,7 +69,7 @@ and scoring method.
 ## Quick Start
 
 ### Installation
-Requires Python 3.12 or newer.
+Requires Python 3.14 or newer.
 
 ```bash
 pip install layoutlens
