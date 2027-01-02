@@ -265,7 +265,7 @@ def _read_manifest(path: Path) -> dict[str, Any] | None:
     """Load a manifest, returning None when it is absent, unreadable, or invalid."""
     try:
         manifest = json.loads(Path(path).read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError, ValueError):
+    except OSError, json.JSONDecodeError, ValueError:
         return None
     return manifest if isinstance(manifest, dict) else None
 

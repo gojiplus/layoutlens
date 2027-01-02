@@ -96,7 +96,7 @@ def is_large_text(font_size_px: float, font_weight: str) -> bool:
     """WCAG 'large text': >= 24px, or >= 18.66px and bold (>= 700)."""
     try:
         bold = int(font_weight) >= 700
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         bold = font_weight in ("bold", "bolder")
     return font_size_px >= 24 or (font_size_px >= 18.66 and bold)
 

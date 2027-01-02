@@ -365,7 +365,7 @@ async def run_scenario(
                         report.checkpoints[f"__failure_{current}"] = await capture_page(
                             page, source=page.url, timeout=timeout, config=config
                         )
-                    except (PlaywrightError, ValueError, OSError):
+                    except PlaywrightError, ValueError, OSError:
                         report.incomplete_reasons.append(
                             "failure checkpoint unavailable"
                         )

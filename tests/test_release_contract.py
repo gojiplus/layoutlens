@@ -49,14 +49,14 @@ def metadata():
 
 def test_python_floor_and_candidate_dependencies():
     version, floor, extras = metadata()
-    assert Version("3.13") in SpecifierSet(floor)
-    assert Version("3.12") not in SpecifierSet(floor)
+    assert Version("3.14") in SpecifierSet(floor)
+    assert Version("3.13") not in SpecifierSet(floor)
     if not BENCH.is_dir() or not ACTION.is_dir():
         pytest.skip("consumer checkouts supplied by the release-contract workflow")
     project = tomllib.loads((BENCH / "pyproject.toml").read_text())["project"]
     consumer_floor = SpecifierSet(project["requires-python"])
     assert Version("3.12") not in consumer_floor
-    assert Version("3.13") in consumer_floor
+    assert Version("3.14") in consumer_floor
     requirements = project["dependencies"] + [
         r for group in project.get("optional-dependencies", {}).values() for r in group
     ]

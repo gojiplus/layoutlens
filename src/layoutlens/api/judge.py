@@ -105,7 +105,7 @@ def _clamp_confidence(value: Any) -> float:
     """Coerce a parsed confidence to a float in [0, 1]; 0.0 on failure."""
     try:
         conf = float(value)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return 0.0
     return max(0.0, min(1.0, conf))
 
@@ -145,7 +145,7 @@ def _iter_balanced_objects(text: str) -> list[dict[str, Any]]:
             if depth == 0 and start != -1:
                 try:
                     parsed = json.loads(text[start : i + 1])
-                except (json.JSONDecodeError, ValueError):
+                except json.JSONDecodeError, ValueError:
                     parsed = None
                 if isinstance(parsed, dict):
                     objects.append(parsed)
@@ -188,7 +188,7 @@ def _extract_json_object(text: str) -> dict[str, Any] | None:
     for candidate in scan_targets:
         try:
             parsed = json.loads(candidate)
-        except (json.JSONDecodeError, ValueError):
+        except json.JSONDecodeError, ValueError:
             continue
         if isinstance(parsed, dict):
             return parsed
@@ -280,7 +280,7 @@ def _finish_reason(response: Any) -> str | None:
     """Read ``finish_reason`` off the first choice, or None if absent."""
     try:
         return response.choices[0].finish_reason
-    except (AttributeError, IndexError, TypeError):
+    except AttributeError, IndexError, TypeError:
         return None
 
 
