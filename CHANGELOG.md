@@ -4,6 +4,10 @@ All notable changes to LayoutLens are documented in this file.
 
 ## [Unreleased]
 
+## [4.1.0] - 2027-01-02
+
+- Require Python 3.14 or later. Browser and consumer tests run on 3.14.
+
 - `setup_logging()` raises `TypeError` for an option it does not support. It
   accepted and discarded any extra keyword, so a misspelled option name
   silently configured nothing. An unknown `level`, `file_level` or

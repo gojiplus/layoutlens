@@ -85,7 +85,9 @@ Unexpected native browser dialogs are dismissed and mark the run incomplete.
 New windows also mark it incomplete; the runner follows the original page.
 DOM dialogs and navigation within that page are supported.
 
-`report.steps` contains before/after focus and target receipts. `report.events`
+`report.steps` contains before/after focus and target receipts.
+A step that waits for a URL (`expect_url`) omits the before receipt because
+the browser may still be navigating. `report.events`
 contains ordered focus, keyboard, input, pointer, drag, and navigation events.
 Typed characters are masked in keyboard events and input values are omitted from
 the event log. Reports retain a SHA-256 fingerprint of the steps, including their
@@ -93,7 +95,7 @@ arguments; this is an identity check, not a way to protect secret input. Definit
 values. Checkpoints contain page data, including visible form values; password
 control values are redacted. DOM attributes and screenshots are not scrubbed. Save artifacts with the same care as application test data.
 Events before instrumentation starts are not replayed; the first step records
-the current page state. The run retains at most 10,000 events.
+the current page state once navigation allows it. The run retains at most 10,000 events.
 
 ```python
 from layoutlens import ScenarioReport

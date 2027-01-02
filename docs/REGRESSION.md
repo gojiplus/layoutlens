@@ -1,6 +1,6 @@
 # Structured regressions and migration to 3.0
 
-Python 3.12+ and an installed Playwright browser are required. `compare(before, after)` replaces the
+Python 3.14+ and an installed Playwright browser are required. `compare(before, after)` replaces the
 old list-of-screenshots/query API and returns `DiffReport`. `ComparisonResult`
 is removed. `compare_with_expert(before, after, expert_persona, intent=...)`
 adds explanation to a measured diff. Generic screenshot questions still use
@@ -114,11 +114,11 @@ Optional model explanation cannot mutate evidence or gate decisions.
 
 ## Coordinated release
 
-Build and test the LayoutLens wheel on Python 3.12 and the highest supported
-Python, then exercise UIJudgeBench adapters and Action report handling against
-that wheel. Publish LayoutLens 3 before its consumers: UIJudgeBench declares
-`layoutlens>=3.0.0,<5` with Python 3.12+. Action v3 pins LayoutLens 4;
-Action v2 continues to pin LayoutLens 3.
+Build and test the LayoutLens wheel on Python 3.14, then exercise the
+UIJudgeBench adapters and Action report handling against that wheel.
+UIJudgeBench accepts `layoutlens>=3.0.0,<5` and requires Python 3.14 or later.
+Publish the wheel before merging the corresponding Action version update.
+Action v3 pins LayoutLens 4. Action v2 continues to pin LayoutLens 3.
 The `judge` extra in UIJudgeBench no longer requests LayoutLens's removed
 `gemini` extra. This change does not collect benchmark labels, qualify rules,
 or publish any package automatically.

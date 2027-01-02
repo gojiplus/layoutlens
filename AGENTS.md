@@ -267,7 +267,7 @@ check` audits conformance). Consequences that matter here:
   builds, publishes to PyPI via trusted publishing, and creates the GitHub
   Release. `citation-sync.yml` then updates CITATION.cff.
 - **CI is a shim** (`.github/workflows/ci.yml`) calling py-canon's
-  reusable-ci: Ruff, Pyright, and pydoclint; a 3-OS × 3.11–3.14 test matrix;
+  reusable-ci: Ruff, Pyright, and pydoclint; Python 3.14 tests on three operating systems;
   a wheel install smoke test; zizmor workflow-security lint; and dependency
   review. Do NOT add jobs to
   `ci.yml` — `preen update` overwrites
